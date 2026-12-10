@@ -103,7 +103,7 @@ Un expediente es el documento que queda de una reclamación o una mediación ya 
 **Retirar los expedientes caducados (CU-D05), una vez al mes:**
 1. Abre la vista **Caducados**: muestra los expedientes cuya fecha de caducidad es anterior a hoy.
 2. **Elimina** cada expediente (se eliminan también todas sus versiones).
-3. **Vacía las dos papeleras:** primero la papelera de reciclaje del sitio y después la de segunda fase («Configuración del sitio › Papelera de reciclaje › Papelera de reciclaje de segunda fase»). Un documento eliminado sigue 93 días en total en las papeleras, así que sin vaciar la segunda fase no se cumple el plazo de 2 años.
+3. **Vacía las dos papeleras:** primero la papelera de reciclaje del sitio y después la de segunda fase («Configuración del sitio › Papelera de reciclaje › Papelera de reciclaje de segunda fase»). Un documento eliminado sigue 93 días en total en las papeleras, así que hay que vaciar también la segunda fase durante esa revisión mensual para completar la retirada dentro del máximo de 2 años y un mes.
 
 ![Vista «Caducados».](../dms/capturas/09-expedientes-caducados.jpg)
 

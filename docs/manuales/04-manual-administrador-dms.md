@@ -118,6 +118,6 @@ Hay un error conocido que conviene conocer: los documentos de ejemplo subidos po
 |---|---|
 | Cuenta del CADUS (`dcadus@us.es`) como propietaria | **Pendiente** en los cuatro sitios; hoy el propietario es Pablo. Cuando se entregue el portal, añadirla también como propietaria de CADUS Votaciones |
 | Cuentas de delegado y de estudiante | Aún no existen en SharePoint: **pendiente de la respuesta de la Universidad de Sevilla**. Hay que añadirlos como visitantes y **probar con ellos** que un delegado no ve borradores de actas, votaciones ni expedientes (la configuración de los permisos se revisó con las cuentas del equipo, pero el aislamiento de los visitantes no se ha probado) |
-| Prueba cruzada de cada caso de uso | Los documentos de casos de uso nombran a la persona que hizo la prueba cruzada de cada uno; con cuentas reales de delegado y de estudiante no se ha repetido |
+| Prueba cruzada de cada caso de uso | Las pruebas cruzadas son parciales: el registro de cada caso de uso identifica qué pasos se probaron y cuáles siguen pendientes. Pendientes hoy: **CU-D06 completo** (crear un registro desde la plantilla con 27 delegaciones y comprobar que en voto secreto no hay voto por delegación) y **CU-D08, pasos 1 a 4**, con otra cuenta. Con cuentas reales de delegado y de estudiante no se ha repetido ninguno |
 | Visibilidad | Los integrantes del equipo ven también Votaciones y Expedientes; mientras solo contengan documentos de ejemplo no hay datos personales reales |
 | Resumen automático de las actas (RF-D10) | Deseable; no implementado |

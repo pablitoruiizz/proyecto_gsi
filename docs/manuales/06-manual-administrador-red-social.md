@@ -139,12 +139,12 @@ Entra en `https://make.powerautomate.com` y comprueba que el entorno (arriba a l
 2. Acción de Planner que **enumera las tareas** del plan.
 3. **Filtrar matriz** con la condición avanzada: no completada, con fecha de vencimiento y vencida o que vence en las próximas 24 horas (`@and(not(equals(item()?['percentComplete'], 100)), not(empty(item()?['dueDateTime'])), lessOrEquals(item()?['dueDateTime'], addDays(utcNow(), 1)))`).
 4. **Crear tabla HTML** con las columnas «Tarea» y «Vence».
-5. **Condición**: si el número de elementos filtrados es mayor que 0, publicar en el canal General el texto «Tareas que vencen hoy o mañana, o ya vencidas, y no están completadas» seguido de la tabla; si no, no hacer nada.
+5. **Condición**: si el número de elementos filtrados es mayor que 0, publicar en el canal General el texto «Tareas que vencen hoy o mañana, o ya vencidas, y no están completadas» (es el texto del mensaje: el filtro real cubre las tareas vencidas y las de las próximas 24 horas) seguido de la tabla; si no, no hacer nada.
 6. **Guarda** y compártelo.
 
 ### 7.3. Probarlos y revisarlos
 
-Crea una tarea de prueba con responsable y fecha: en uno a cinco minutos debe salir el aviso. El **historial de ejecuciones** del flujo debe marcar **Correcto**. Para el flujo 2, deja una tarea sin completar que venza mañana y pulsa **Probar › Manualmente › Ejecutar flujo**. Borra después las tareas de prueba.
+Crea una tarea de prueba con responsable y fecha: en uno a cinco minutos debe salir el aviso. El **historial de ejecuciones** del flujo debe marcar **Correcto**. Para el flujo 2, deja una tarea sin completar que esté vencida o venza en las próximas 24 horas y pulsa **Probar › Manualmente › Ejecutar flujo**. Borra después las tareas de prueba.
 
 ![El flujo 1 en el editor.](../redsocial/capturas/12a-power-automate-flujo-tarea-sin-url.jpg)
 

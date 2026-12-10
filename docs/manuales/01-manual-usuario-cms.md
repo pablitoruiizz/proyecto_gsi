@@ -8,7 +8,7 @@ El portal del CADUS (WordPress) reúne las noticias, las actas y la normativa, e
 
 | Quién eres | Qué puedes hacer | Capítulo |
 |---|---|---|
-| Visitante o estudiante (sin iniciar sesión) | Leer noticias, actas, normativa, delegaciones, calendario y votaciones; enviar una consulta o reclamación, pedir una mediación y consultar su estado | 2 a 5 |
+| Visitante o estudiante (sin iniciar sesión) | Leer noticias, actas, normativa, delegaciones, calendario y votaciones; enviar una consulta o reclamación y consultar su seguimiento; solicitar una mediación (sin seguimiento público) | 2 a 5 |
 | Delegación de centro (cuenta de la delegación) | Lo anterior, y editar la ficha de su propia delegación | 6 |
 | Ejecutiva del CADUS (cuenta `cadus`) | Publicar noticias, eventos y actas, gestionar las delegaciones y atender los tickets y las mediaciones | 7 |
 
@@ -190,12 +190,12 @@ En el panel, **Votaciones › Añadir votación**: título, descripción, **asam
 Los tickets y las mediaciones **no se atienden desde Gestión**, sino en el escritorio de WordPress: añade `/wp-admin/` a la dirección del portal e inicia sesión con la misma cuenta de la Ejecutiva.
 
 1. En el panel, abre **Tickets del buzón**. El listado muestra la referencia, el estado y la fecha, y no los datos personales. Se puede buscar por código o por asunto y filtrar por estado y por tipo.
-2. Abre un ticket: ahí ves los datos del estudiante y la descripción. En la caja **Estado** cambia entre **Abierto**, **En proceso** y **Cerrado**, y escribe la **respuesta para el estudiante** en la caja **Respuestas**. Pulsa **Actualizar** para guardar el estado y la respuesta: al guardarse, el estudiante recibe un aviso de que hay respuesta, sin el texto.
+2. Abre un ticket: ahí ves los datos del estudiante y la descripción. En la caja **Estado** cambia entre **Abierto**, **En proceso** y **Cerrado**, y escribe la **respuesta para el estudiante** en la caja **Respuestas**. Pulsa **Actualizar** para guardar el estado y la respuesta. Si dejas marcada la casilla **Avisar al estudiante por correo** y el servidor tiene correo saliente operativo, se envía un aviso con el código y el enlace de seguimiento, sin el texto de la respuesta.
 3. El estudiante ve el estado y la respuesta en la página de seguimiento. Cada ticket nuevo envía un aviso a `dcadus@us.es` que lleva solo el código, el tipo, la fecha y el enlace al panel; nunca el texto de la consulta.
 
 Las **Mediaciones** se gestionan desde su apartado, pero no tienen caja de respuestas: ves los **datos de la solicitud**, cambias el **estado** (**Pendiente**, **En proceso** o **Cerrada**), pulsas **Actualizar** y te pones en contacto con el solicitante con esos datos. Los tickets y las mediaciones se **anonimizan solos a los dos años** de resolverse: se conserva la referencia, el estado y el centro, y se eliminan el correo, el nombre y los textos.
 
-![Listado de tickets del buzón en el panel.](../entrega/img/capturas/15-admin-tickets.jpg)
+![Listado de tickets del buzón en el panel.](../entrega/img/capturas2/a08-tickets-listado.jpg)
 
 ### 7.7. Gestionar las delegaciones y el relevo
 

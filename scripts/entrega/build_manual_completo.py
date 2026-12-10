@@ -258,7 +258,7 @@ def introduccion(doc):
 
 def anexos(doc):
     titulo_con_ancla(doc, "Anexo A. Dónde está cada tarea", 1, "anexoA")
-    parrafo(doc, "Tarea habitual, quién la hace y el manual donde se explica (el enlace lleva al manual; el apartado se indica en la tercera columna).")
+    parrafo(doc, "Tarea habitual, quién la hace y el manual donde se explica (el enlace lleva al manual; el apartado se indica en la columna «Dónde»).")
     T = [
         ("Enviar una consulta o reclamación al CADUS", "Estudiante", "m1u", "Apartado 4"),
         ("Consultar el estado de un ticket o pedir una mediación", "Estudiante", "m1u", "Apartado 5"),
@@ -287,7 +287,7 @@ def anexos(doc):
 
     titulo_con_ancla(doc, "Anexo B. Cómo se relacionan los tres sistemas", 1, "anexoB")
     filas = [
-        ["Tickets y expedientes", "Cuando la Ejecutiva resuelve un ticket del portal (`CAD-…`) o una mediación (`MED-…`), archiva el expediente en el DMS, que lo conserva hasta dos años desde la resolución; la Ejecutiva lo retira a mano en la primera revisión mensual posterior (como máximo, dos años y un mes). El portal anonimiza el ticket a los dos años por su cuenta.", "Parte I, Manual de usuario 7.6 y Manual de administrador 6.4 · Parte II, Manual de usuario 8"],
+        ["Tickets y expedientes", "Cuando la Ejecutiva resuelve un ticket del portal (`CAD-…`) o una mediación (`MED-…`), archiva el expediente en el DMS, que caduca a los dos años de la resolución; la Ejecutiva lo retira a mano en la primera revisión mensual posterior (como máximo, dos años y un mes). El portal anonimiza el ticket a los dos años por su cuenta.", "Parte I, Manual de usuario 7.6 y Manual de administrador 6.4 · Parte II, Manual de usuario 8"],
         ["Actas", "El portal publica las actas con su PDF para el público; el DMS guarda el acta con su aprobación y la ven los delegados solo cuando está aprobada. Es la misma regla de negocio en los dos sistemas.", "Parte I, Manual de usuario 7.4 · Parte II, Manual de usuario 5"],
         ["Documentos en Teams", "Los canales enlazan los sitios del DMS con una pestaña; los documentos no se copian a Teams y los permisos los siguen dando los sitios de SharePoint.", "Parte III, Manual de usuario 3.3 y 5 · Parte II, Manual de administrador 3"],
         ["Cuentas", "El portal usa una cuenta por delegación (correo institucional de la delegación) y la cuenta única de la Ejecutiva. Teams y SharePoint usan cuentas de la Universidad de Sevilla.", "Parte I, Manual de administrador 4.1 · Parte II, Manual de administrador 3.1 · Parte III, Manual de administrador 3.2"],
@@ -330,7 +330,7 @@ def anexos(doc):
                  "Universidad, a la dirección de correo que el profesor indique:")
     for t_ in ("**DMS:** como **visitante** de **Documentación pública** y de **Órganos de gobierno**: ve la normativa vigente y las actas aprobadas, pero no los borradores. "
                "No se le da acceso a **Votaciones** ni a **Expedientes**, porque esos sitios tienen vacío el grupo de visitantes para proteger los registros de votación y los datos personales: se revisan con las capturas y los casos de uso ([[m2u|Parte II, Manual de usuario]] y [[m2a|Manual de administrador]], apartado 7).",
-               "**Red social:** como **miembro** de los equipos de Teams que quiera revisar: Ejecutiva, Delegaciones y Asamblea. Pertenecer a un equipo no da acceso a sus canales privados: hay que añadirlo a cada canal que quiera ver, y la aplicación de Power Apps solo la ve quien la tiene compartida ([[m3a|Parte III, Manual de administrador]], apartados 3.2 y 4).",
+               "**Red social:** como **miembro** de los equipos de Teams que quiera revisar: Ejecutiva, Delegaciones y Asamblea. Pertenecer a un equipo no da acceso a sus canales privados: hay que añadirlo a cada canal que quiera ver, y la aplicación de Power Apps solo la ve quien la tiene compartida y, además, tiene permiso en la lista de SharePoint ([[m3a|Parte III, Manual de administrador]], apartados 3.2 y 4).",
                "Mientras no haya aceptado la invitación, estos dos sistemas se comprueban con las capturas de cada manual y con los casos de uso de la entrega. Todavía no existen cuentas reales de delegado ni de estudiante (véase el [[anexoD|anexo D]])."):
         vineta(doc, t_)
 
@@ -346,13 +346,14 @@ def anexos(doc):
         ["Portal web", "Accesibilidad con lector de pantalla", "Probado con el Narrador de Windows; NVDA probado el 27/11 según Pablo, sin registro paso a paso"],
         ["DMS", "Cuenta del CADUS como propietaria", "Pendiente en los cuatro sitios"],
         ["DMS", "Cuentas de delegado y de estudiante", "No existen; los permisos no se han probado con cuentas reales de esos roles. Pendiente de la respuesta de la Universidad de Sevilla"],
+        ["DMS", "Casos de uso pendientes", "CU-D06 completo (crear un registro desde la plantilla con 27 delegaciones y comprobar que en voto secreto no hay voto por delegación) y CU-D08, pasos 1 a 4, con otra cuenta: sin probar"],
         ["Red social", "Aplicación de Power Apps", "Publicada según Álvaro y confirmada de palabra por Marcos (27/11), sin captura; no consta que esté integrada en Teams"],
         ["Red social", "Planes de la Ejecutiva y de las delegaciones", "Capturados el 27/11/2026; sin prueba de otra persona"],
         ["Red social", "Cuentas de delegación reales", "No existen en Teams: es un piloto con datos de ejemplo"],
-        ["Portal web", "10/12 · Cuentas de demostración del volcado", "El volcado del zip se restauró en una base nueva y las tres cuentas entran con la contraseña del anexo C y con el rol esperado: la Ejecutiva y el administrador gestionan tickets y actas, el delegado no. Lo comprobó Claude en nombre de Pablo; no se ha probado en un servidor distinto del del equipo"],
+        ["Portal web", "10/12 · Cuentas de demostración del volcado", "El volcado del zip se restauró en una base nueva y las tres cuentas entran con la contraseña indicada en el `LEEME-volcado.md` de la entrega (anexo C.2) y con el rol esperado: la Ejecutiva y el administrador gestionan tickets y actas, el delegado no. Lo comprobó Claude en nombre de Pablo; no se ha probado en un servidor distinto del del equipo"],
         ["Portal web", "10/12 · Dónde atiende los tickets la Ejecutiva", "En el escritorio de WordPress (`/wp-admin/`), no en la página **Gestión**, que no incluye tickets ni mediaciones; la Ejecutiva entra a los dos con la misma cuenta"],
         ["DMS y red social", "10/12 · Acceso del profesor", "Por invitación del equipo con la cuenta de la Universidad del profesor (anexo C.3); pendiente de que el equipo envíe la invitación. Hasta entonces se comprueban con las capturas"]]
-    enl = {(0, 0): "m1a", (1, 0): "m1a", (2, 0): "m1a", (3, 0): "m1a", (4, 0): "m1a", (5, 0): "m1a", (6, 0): "m2a", (7, 0): "m2a", (8, 0): "m3a", (9, 0): "m3a", (10, 0): "m3a", (11, 0): "m1a", (12, 0): "m1a", (13, 0): "anexoC"}
+    enl = {(0, 0): "m1a", (1, 0): "m1a", (2, 0): "m1a", (3, 0): "m1a", (4, 0): "m1a", (5, 0): "m1a", (6, 0): "m2a", (7, 0): "m2a", (8, 0): "m2a", (9, 0): "m3a", (10, 0): "m3a", (11, 0): "m3a", (12, 0): "m1a", (13, 0): "m1a", (14, 0): "anexoC"}
     tabla_con_enlaces(doc, ["Sistema", "Asunto", "Estado"], filas, enl, [3, 5.5, 8.5])
 
     titulo_con_ancla(doc, "Anexo E. Glosario", 1, "anexoE")
