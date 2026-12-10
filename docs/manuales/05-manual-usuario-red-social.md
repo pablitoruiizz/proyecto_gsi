@@ -19,9 +19,9 @@ La creación de los equipos y la configuración de los permisos están en el «M
 
 | Equipo | Para qué | Quién publica | Contenido |
 |---|---|---|---|
-| **CADUS · Ejecutiva** | Trabajo interno de la Ejecutiva | Propietarios | Canal General y canal «Preparación de avisos», donde se preparan los avisos antes de publicarlos |
+| **CADUS · Ejecutiva** | Trabajo interno de la Ejecutiva | Cualquier miembro del equipo (hoy, los propietarios) | Canal General y canal «Preparación de avisos», donde se preparan los avisos antes de publicarlos |
 | **CADUS · Delegaciones** | Comunicación con las delegaciones | Solo los propietarios (la Ejecutiva) en el canal de avisos | Canal «Avisos» (antes General) y un **canal privado por delegación** («Delegación · ETSII», «Delegación · Derecho», «Delegación · Biología» como ejemplo) |
-| **CADUS · Asamblea** | Preparar y seguir cada asamblea | Propietarios | Canal General (con calendario, plan de tareas, formulario de asistencia y enlace al DMS) y canal «Cursos» |
+| **CADUS · Asamblea** | Preparar y seguir cada asamblea | Cualquier miembro: el canal General no está moderado | Canal General (con calendario, plan de tareas, formulario de asistencia y enlace al DMS) y canal «Cursos» |
 
 Los tres equipos son **privados**: solo entra quien ha sido añadido. Cada delegación ve **únicamente** su propio canal privado y el canal de avisos; no ve los canales de las otras delegaciones.
 
@@ -78,7 +78,7 @@ En el canal General de **CADUS · Asamblea** hay una pestaña **Confirmación de
 Dos flujos de Power Automate publican avisos en el canal General de **CADUS · Asamblea**:
 
 - **Aviso de tarea nueva:** a los pocos minutos de crearse una tarea en el plan sale un mensaje con su título, su fecha límite y quién la creó. En la prueba salió unos cinco minutos después.
-- **Aviso de tareas que vencen:** una tabla con las tareas sin completar que vencen hoy, mañana o antes. Según su diseño se ejecuta una vez al día; en la prueba se lanzó a mano.
+- **Aviso de tareas que vencen:** una tabla con las tareas sin completar que están vencidas o vencen en las próximas 24 horas desde que se ejecuta el flujo. Según su diseño se ejecuta una vez al día; en la prueba se lanzó a mano.
 
 ![Aviso de tarea nueva en el canal.](../redsocial/capturas/12b-power-automate-aviso-tarea.jpg)
 
@@ -86,7 +86,7 @@ Dos flujos de Power Automate publican avisos en el canal General de **CADUS · A
 
 ### 3.7. Aplicación «Estado de las delegaciones»
 
-Es una aplicación de Power Apps de **prueba** que lee la lista «Delegaciones CADUS» (centro y estado de cada delegación) y la muestra en tres pantallas: lista, detalle y formulario. Para abrirla, la persona que la creó debe compartirla contigo y tener permiso en la lista; después la abres desde `apps.powerapps.com` con tu cuenta. Álvaro dice que está **publicada** (27/11/2026) y Marcos lo confirma de palabra, pero no hay captura y **no consta que esté integrada en Teams**; no distingue permisos por rol.
+Es una aplicación de Power Apps de **prueba** que lee la lista «Delegaciones CADUS» (centro y estado de cada delegación) y la muestra con lista, detalle y formulario (en la captura, dentro de una sola pantalla). Para abrirla, la persona que la creó debe compartirla contigo y tener permiso en la lista; después la abres desde `apps.powerapps.com` con tu cuenta. Álvaro dice que está **publicada** (27/11/2026) y Marcos lo confirma de palabra, pero no hay captura y **no consta que esté integrada en Teams**; no distingue permisos por rol.
 
 ![La aplicación abierta por otra cuenta.](../redsocial/capturas/R13-06-app-ejecutada-marcos.jpg)
 

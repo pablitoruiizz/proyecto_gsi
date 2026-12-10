@@ -41,7 +41,7 @@ El portal se adapta al móvil y a la tablet. Quien navega con teclado dispone, c
 
 ### 3.1. Noticias
 
-Abre **Noticias**. Puedes filtrar por categoría, por año o por una palabra clave. Al pulsar una noticia se abre completa.
+Abre **Noticias**. Puedes filtrar por categoría, por intervalo de fechas («Desde» y «Hasta») o por una palabra clave. Al pulsar una noticia se abre completa.
 
 ![Listado de noticias con filtros.](../entrega/img/capturas2/p03-noticias.jpg)
 
@@ -133,7 +133,7 @@ Cada delegación tiene **una única cuenta**, que representa a la delegación y 
 2. Edita los datos de la ficha: delegado o representante, correo, teléfono, horario, enlaces, miembros (uno por línea), Instagram y escudo.
 3. Guarda los cambios.
 
-Solo puedes editar **tu propia ficha**. No tienes acceso a las actas ni a los tickets del buzón; en el Escritorio solo se muestran tus accesos propios.
+Solo puedes editar **tu propia ficha**. Las actas publicadas las puedes leer como cualquier visitante, pero no administrarlas, y no tienes acceso a los tickets del buzón; en el Escritorio solo se muestran tus accesos propios.
 
 ![Escritorio de una cuenta de delegación.](../entrega/img/capturas2/a04-escritorio-delegado.jpg)
 
@@ -150,7 +150,7 @@ La delegación saliente solo ve su propia cuenta. Si cambia quién gestiona el b
 
 ## 7. Manual para la Ejecutiva del CADUS
 
-La Ejecutiva entra siempre con la cuenta única **`cadus`** (correo `dcadus@us.es`); no hay cuentas personales. Con el menú **Gestión** se hacen las tareas habituales sin entrar al panel de WordPress.
+La Ejecutiva entra siempre con la cuenta única **`cadus`** (correo `dcadus@us.es`); no hay cuentas personales. Con el menú **Gestión** se hacen sin entrar al panel de WordPress las tareas de noticias, eventos, actas y delegaciones; los tickets, las mediaciones y las votaciones se atienden en el panel (`/wp-admin/`). En el volcado de demostración, la cuenta de la Ejecutiva es `demo-ejecutiva`.
 
 ### 7.1. Iniciar sesión y la página «Gestión»
 
@@ -190,10 +190,10 @@ En el panel, **Votaciones › Añadir votación**: título, descripción, **asam
 Los tickets y las mediaciones **no se atienden desde Gestión**, sino en el escritorio de WordPress: añade `/wp-admin/` a la dirección del portal e inicia sesión con la misma cuenta de la Ejecutiva.
 
 1. En el panel, abre **Tickets del buzón**. El listado muestra la referencia, el estado y la fecha, y no los datos personales. Se puede buscar por código o por asunto y filtrar por estado y por tipo.
-2. Abre un ticket: ahí ves los datos del estudiante y la descripción. En la caja **Estado** cambia entre **Abierto**, **En proceso** y **Cerrado**, y escribe la **respuesta para el estudiante** en la caja **Respuestas**.
+2. Abre un ticket: ahí ves los datos del estudiante y la descripción. En la caja **Estado** cambia entre **Abierto**, **En proceso** y **Cerrado**, y escribe la **respuesta para el estudiante** en la caja **Respuestas**. Pulsa **Actualizar** para guardar el estado y la respuesta: al guardarse, el estudiante recibe un aviso de que hay respuesta, sin el texto.
 3. El estudiante ve el estado y la respuesta en la página de seguimiento. Cada ticket nuevo envía un aviso a `dcadus@us.es` que lleva solo el código, el tipo, la fecha y el enlace al panel; nunca el texto de la consulta.
 
-Las **Mediaciones** se gestionan igual desde su apartado (estados **Pendiente**, **En proceso** y **Cerrada**). Los tickets y las mediaciones se **anonimizan solos a los dos años** de resolverse: se conserva la referencia, el estado y el centro, y se eliminan el correo, el nombre y los textos.
+Las **Mediaciones** se gestionan desde su apartado, pero no tienen caja de respuestas: ves los **datos de la solicitud**, cambias el **estado** (**Pendiente**, **En proceso** o **Cerrada**), pulsas **Actualizar** y te pones en contacto con el solicitante con esos datos. Los tickets y las mediaciones se **anonimizan solos a los dos años** de resolverse: se conserva la referencia, el estado y el centro, y se eliminan el correo, el nombre y los textos.
 
 ![Listado de tickets del buzón en el panel.](../entrega/img/capturas/15-admin-tickets.jpg)
 

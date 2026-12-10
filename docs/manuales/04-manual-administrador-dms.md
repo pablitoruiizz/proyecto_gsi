@@ -84,7 +84,7 @@ Todo documento lleva el metadato **Tipo de documento** (Acta, Normativa, Expedie
 
 ### 4.2. Documentos de ejemplo
 
-Todas las bibliotecas tienen documentos de ejemplo ficticios, **sin datos personales ni DNI** (nueve: Normativa 4, Actas 2, Votaciones 2 y Expedientes 1). Se generaron con `scripts/dms/generar_ejemplos_docx.py` como documentos Word válidos. **Antes del uso real hay que borrarlos**, y vaciar las papeleras de reciclaje del sitio y de segunda fase.
+Todas las bibliotecas tienen documentos de ejemplo ficticios, **sin datos personales ni DNI** (nueve en la carga inicial: Normativa 4, Actas 2, Votaciones 2 y Expedientes 1; las pruebas añadieron alguna más, como una tercera acta). Se generaron con `scripts/dms/generar_ejemplos_docx.py` como documentos Word válidos. **Antes del uso real hay que borrarlos**, y vaciar las papeleras de reciclaje del sitio y de segunda fase.
 
 ## 5. Mantenimiento periódico
 
@@ -117,7 +117,7 @@ Hay un error conocido que conviene conocer: los documentos de ejemplo subidos po
 | Asunto | Estado |
 |---|---|
 | Cuenta del CADUS (`dcadus@us.es`) como propietaria | **Pendiente** en los cuatro sitios; hoy el propietario es Pablo. Cuando se entregue el portal, añadirla también como propietaria de CADUS Votaciones |
-| Cuentas de delegado y de estudiante | Aún no existen en SharePoint: **pendiente de la respuesta de la Universidad de Sevilla**. Hay que añadirlos como visitantes y **probar con ellos** que un delegado no ve borradores de actas, votaciones ni expedientes (el comportamiento de los permisos se comprobó con cuentas del equipo) |
+| Cuentas de delegado y de estudiante | Aún no existen en SharePoint: **pendiente de la respuesta de la Universidad de Sevilla**. Hay que añadirlos como visitantes y **probar con ellos** que un delegado no ve borradores de actas, votaciones ni expedientes (la configuración de los permisos se revisó con las cuentas del equipo, pero el aislamiento de los visitantes no se ha probado) |
 | Prueba cruzada de cada caso de uso | Los documentos de casos de uso nombran a la persona que hizo la prueba cruzada de cada uno; con cuentas reales de delegado y de estudiante no se ha repetido |
 | Visibilidad | Los integrantes del equipo ven también Votaciones y Expedientes; mientras solo contengan documentos de ejemplo no hay datos personales reales |
 | Resumen automático de las actas (RF-D10) | Deseable; no implementado |

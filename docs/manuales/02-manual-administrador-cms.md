@@ -107,7 +107,7 @@ El desplegable de centros se lee de la taxonomía `cadus_centro`: una delegació
 
 ### 5.3. Votaciones y calendario
 
-Las convocatorias (menú **Votaciones**) deben vincularse a una asamblea publicada del calendario (The Events Calendar) y llevar apertura y cierre; si no, quedan en borrador. Las votaciones del CADUS son presenciales (la votación por internet, HU-21, se canceló). El campo «ID de la encuesta» y el plugin YOP Poll solo servirían para una papeleta en línea y **no están instalados** ni se usan. Las categorías de evento «Asambleas» y «Cursos» se crean solas una vez.
+Las convocatorias (menú **Votaciones**) deben vincularse a una asamblea publicada del calendario (The Events Calendar) y llevar apertura y cierre; si no, quedan en borrador. Las votaciones del CADUS son presenciales (la votación por internet, HU-21, se canceló). El plugin YOP Poll solo serviría para una papeleta en línea y **no está instalado** ni se usa; el campo «ID de la encuesta» sigue visible en el panel y se deja vacío. Las categorías de evento «Asambleas» y «Cursos» se crean solas una vez.
 
 ### 5.4. Imágenes
 
@@ -177,7 +177,7 @@ Hay baterías automáticas en `scripts/pruebas/` (se lanzan desde la raíz del r
 | Asunto | Estado |
 |---|---|
 | Despliegue en la Universidad de Sevilla | No hecho: el servidor estudiado tenía PHP 7.2/7.3, insuficiente. Pendiente de la respuesta de la Universidad |
-| Correo saliente | Los avisos salen por el SMTP de Gmail configurado en `wp-config.php` y un correo de prueba llegó a una bandeja de Gmail; los cuatro avisos enviados a una dirección `@alum.us.es` llegaron con 65 a 70 minutos de retraso (13:47 → 14:48 a 14:57), por el filtro de la Universidad |
+| Correo saliente | Los avisos salen por el SMTP de Gmail configurado en `wp-config.php` y un correo de prueba llegó a una bandeja de Gmail; los cuatro avisos enviados a una dirección `@alum.us.es` llegaron con 65 a 70 minutos de retraso (13:47 → 14:48 a 14:57); el retraso apunta al filtro de la Universidad, sin causa confirmada |
 | Tareas programadas | La anonimización a los dos años no se ha comprobado en el servidor del equipo; en el entorno de pruebas se verificó con datos de ejemplo |
 | Lector de pantalla | Probado con Narrador; NVDA probado el 27/11 según Pablo, sin registro paso a paso |
 | Pruebas con personas ajenas | Los tiempos de tareas (T1 a T3) los cronometró Pablo el 27/11 (50, 10 y 18 s, con el límite en 60 s); Pablo conoce el portal, así que falta medirlos con una persona externa y en móvil |

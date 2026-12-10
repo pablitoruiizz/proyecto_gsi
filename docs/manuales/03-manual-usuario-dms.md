@@ -16,7 +16,7 @@ Cada persona ve solo lo que le corresponde:
 
 La configuración de los sitios, los permisos y las bibliotecas está en el «Manual de administrador del DMS».
 
-**Estado a 27/11/2026:** el DMS está montado con documentos de ejemplo ficticios, sin datos personales. Los delegados y los estudiantes aún no tienen cuentas en SharePoint: las pantallas y los pasos de los capítulos 3 y 4 describen el comportamiento previsto por los permisos de los sitios, que está pendiente de probar con cuentas reales de delegado y de estudiante (véase el manual de administrador). Los casos de la Ejecutiva (capítulos 5 a 8) se ejecutaron con las cuentas del equipo.
+**Estado a 27/11/2026:** el DMS está montado con documentos de ejemplo ficticios, sin datos personales. Los delegados y los estudiantes aún no tienen cuentas en SharePoint: las pantallas y los pasos de los capítulos 3 y 4 describen el comportamiento previsto por los permisos de los sitios, que está pendiente de probar con cuentas reales de delegado y de estudiante (véase el manual de administrador). Los capítulos 5 a 8, de la Ejecutiva, se han ejecutado en parte con las cuentas del equipo; algunos casos, como el CU-D06 completo, siguen pendientes (véase el manual de administrador, apartado 7).
 
 ## 2. Los cuatro sitios y qué contiene cada uno
 
@@ -93,7 +93,7 @@ Un registro de votación recoge el resultado de una votación presencial de asam
 
 ## 8. Para la Ejecutiva: archivar y retirar expedientes (CU-D04 y CU-D05)
 
-Un expediente es el documento que queda de una reclamación o una mediación ya resuelta (código `CAD-…` o `MED-…` del portal). Contiene datos personales: solo lo ve la Ejecutiva y se conserva **2 años** desde que se resuelve.
+Un expediente es el documento que queda de una reclamación o una mediación ya resuelta (código `CAD-…` o `MED-…` del portal). Contiene datos personales: solo lo ve la Ejecutiva. Caduca a los **2 años** de resolverse y la Ejecutiva lo retira a mano en la primera revisión mensual posterior (como máximo, 2 años y un mes).
 
 **Archivar un expediente resuelto (CU-D04):**
 1. Sube el documento a **CADUS Atención al estudiante › Expedientes**.

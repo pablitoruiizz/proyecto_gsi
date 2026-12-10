@@ -123,7 +123,7 @@ Entra en `https://make.powerautomate.com` y comprueba que el entorno (arriba a l
 | Flujo | Cuándo se ejecuta | Qué hace |
 |---|---|---|
 | Aviso de tarea nueva · Preparación de la asamblea | Cuando se crea una tarea en el plan | Publica en el canal General de CADUS · Asamblea el título, la fecha límite y quién la creó |
-| Aviso de tareas que vencen · Preparación de la asamblea | Todos los días a las 08:00 (Madrid) | Publica en una tabla las tareas no completadas que vencen hoy, mañana o antes; si no hay ninguna, no publica nada |
+| Aviso de tareas que vencen · Preparación de la asamblea | Todos los días a las 08:00 (Madrid) | Publica en una tabla las tareas no completadas que están vencidas o vencen en las próximas 24 horas desde la ejecución (`addDays(utcNow(), 1)`): una tarea que venza mañana más tarde de las 08:00 no sale hasta el día siguiente; si no hay ninguna, no publica nada |
 
 ### 7.1. Crear el flujo 1
 
@@ -137,7 +137,7 @@ Entra en `https://make.powerautomate.com` y comprueba que el entorno (arriba a l
 
 1. **Nuevo flujo › Flujo de nube programado**, repetición cada 1 día a las 08:00, zona horaria de Madrid.
 2. Acción de Planner que **enumera las tareas** del plan.
-3. **Filtrar matriz** con la condición avanzada: no completada, con fecha de vencimiento y que vence hoy, mañana o antes (`@and(not(equals(item()?['percentComplete'], 100)), not(empty(item()?['dueDateTime'])), lessOrEquals(item()?['dueDateTime'], addDays(utcNow(), 1)))`).
+3. **Filtrar matriz** con la condición avanzada: no completada, con fecha de vencimiento y vencida o que vence en las próximas 24 horas (`@and(not(equals(item()?['percentComplete'], 100)), not(empty(item()?['dueDateTime'])), lessOrEquals(item()?['dueDateTime'], addDays(utcNow(), 1)))`).
 4. **Crear tabla HTML** con las columnas «Tarea» y «Vence».
 5. **Condición**: si el número de elementos filtrados es mayor que 0, publicar en el canal General el texto «Tareas que vencen hoy o mañana, o ya vencidas, y no están completadas» seguido de la tabla; si no, no hacer nada.
 6. **Guarda** y compártelo.
@@ -146,14 +146,14 @@ Entra en `https://make.powerautomate.com` y comprueba que el entorno (arriba a l
 
 Crea una tarea de prueba con responsable y fecha: en uno a cinco minutos debe salir el aviso. El **historial de ejecuciones** del flujo debe marcar **Correcto**. Para el flujo 2, deja una tarea sin completar que venza mañana y pulsa **Probar › Manualmente › Ejecutar flujo**. Borra después las tareas de prueba.
 
-![El flujo 1 en el editor.](../redsocial/capturas/12a-power-automate-flujo-tarea.jpg)
+![El flujo 1 en el editor.](../redsocial/capturas/12a-power-automate-flujo-tarea-sin-url.jpg)
 
-![El flujo 2 en el editor.](../redsocial/capturas/12c-power-automate-flujo-vencimiento.jpg)
+![El flujo 2 en el editor.](../redsocial/capturas/12c-power-automate-flujo-vencimiento-sin-url.jpg)
 
 ### 7.4. Traspaso y limitaciones
 
 - **Los flujos dependen de la cuenta que los creó** (usan sus conexiones). Si esa cuenta se desactiva, dejan de ejecutarse. Por eso tienen un segundo propietario, y **al pasar la red social a la Ejecutiva hay que reconstruirlos con la cuenta de la Ejecutiva** siguiendo el apartado 7.1 y 7.2.
-- «Se asigna una tarea» solo avisa si la tarea se **asigna al crearla**; si se crea sin responsable y se asigna después, el flujo 1 no avisa.
+- El flujo 1 avisa **al crear** una tarea en el plan de la asamblea (su disparador es «When a new task is created»); asignarla o reasignarla después no genera un aviso nuevo.
 - El flujo 2 consulta una vez al día, no al instante. Su ejecución programada de las 08:00 **se observó** el 26 y el 27/11/2026 (mensajes del flujo en el canal General de la Asamblea); las pruebas manuales fueron el 25/11.
 - El canal General de la Asamblea no está moderado. En un canal moderado (como «Avisos») el mensaje solo saldría si lo publica un propietario.
 - Si el tenant no permite crear o ejecutar flujos, documenta el mensaje literal con captura (RC-R02).
@@ -165,7 +165,7 @@ Crea una tarea de prueba con responsable y fecha: en uno a cinco minutos debe sa
 ## 8. Power Apps: «Estado de las delegaciones» (RF-R12)
 
 1. **Lista de SharePoint** «Delegaciones CADUS» con las columnas Título, Centro y Estado y tres filas de ejemplo (ETSII, Derecho y Biología), sin datos personales.
-2. **Aplicación de lienzo** generada desde la lista («Integrar › Power Apps › Crear una aplicación») y guardada en Power Apps Studio con el nombre «Estado de las delegaciones». Es la plantilla de tres pantallas (lista, detalle y formulario).
+2. **Aplicación de lienzo** generada desde la lista («Integrar › Power Apps › Crear una aplicación») y guardada en Power Apps Studio con el nombre «Estado de las delegaciones». Es la plantilla con lista, detalle y formulario (en la captura, dentro de una sola pantalla, `MainScreen1`).
 3. **Compartir** la aplicación con la otra persona **y** darle permiso en la lista de SharePoint; sin permiso en la lista la aplicación no muestra datos.
 
 ![Lista de SharePoint de la aplicación.](../redsocial/capturas/R13-01-lista-delegaciones-sharepoint.jpg)
