@@ -1,6 +1,9 @@
 """Junta los seis manuales (docs/manuales/0N-*.md) en un único documento Word con partes, índice, enlaces internos y anexos de
 referencias cruzadas: docs/manuales/entrega/Manuales-CADUS-completo.docx (el PDF se exporta con Microsoft Word).
-Uso: python scripts/entrega/build_manual_completo.py"""
+Uso: python scripts/entrega/build_manual_completo.py [--con-clave]
+Sin opciones, el anexo C remite al LEEME del volcado y el documento es el que se versiona en Git.
+Con --con-clave escribe la contraseña de las cuentas de demostración (leída de cms-wordpress/backup-db/LEEME-volcado-demo.md, que Git ignora)
+y deja el .docx en docs/dms/entrega/paquete/_manual_con_clave/, también ignorado: es la copia que se entrega al profesor."""
 import os
 import re
 import sys
@@ -17,7 +20,20 @@ from docx.shared import Cm, Pt  # noqa: E402
 TITULO = "Manuales de usuario y de administrador del CADUS"
 SUBTITULO = ("Portal web (CMS), gestión documental (DMS) y red social interna (Microsoft Teams) · versión 1.0 · 27/11/2026 · "
              "Grupo de proyecto de GSI, Universidad de Sevilla")
-SALIDA = os.path.join(M.ORIGEN, "entrega", "Manuales-CADUS-completo.docx")
+CON_CLAVE = "--con-clave" in sys.argv
+SALIDA = (os.path.join(RAIZ, "docs", "dms", "entrega", "paquete", "_manual_con_clave", "Manuales-CADUS-completo.docx") if CON_CLAVE
+          else os.path.join(M.ORIGEN, "entrega", "Manuales-CADUS-completo.docx"))
+
+
+def clave_demo():
+    """Contraseña de las tres cuentas de demostración, solo con --con-clave; si no, el texto que remite a dónde está."""
+    if not CON_CLAVE:
+        return "La del archivo `LEEME-volcado.md` de la carpeta CMS de la entrega"
+    ruta = os.path.join(RAIZ, "cms-wordpress", "backup-db", "LEEME-volcado-demo.md")
+    m = re.search(r"Contraseña de las tres:\s*`([^`]+)`", open(ruta, encoding="utf-8").read())
+    if not m:
+        sys.exit("No encuentro la contraseña de demostración en " + ruta)
+    return "`" + m.group(1) + "`"
 
 # (parte, ancla de la parte, título, [(archivo, ancla del manual, título del manual)])
 PARTES = [
@@ -234,6 +250,7 @@ def introduccion(doc):
     for t in ("Los nombres de botones, menús y campos van en **negrita**; las rutas de menús usan «›» (por ejemplo, **Delegaciones › Relevo de la cuenta**).",
               "Las referencias a otro manual indican la parte y el manual (por ejemplo, «Parte II, Manual de usuario del DMS, apartado 6»); el número de apartado es el del manual citado.",
               "Las capturas son del entorno real del equipo con datos de ejemplo y cuentas del equipo que representan a una delegación o a la Ejecutiva.",
+              "Para probar los sistemas con cuentas de prueba, consulta el [[anexoC|anexo C]].",
               "Estado: documento a 27/11/2026. Lo que no se ha podido comprobar está dicho en cada manual y recogido en el [[anexoD|anexo D]]."):
         vineta(doc, t)
     doc.add_page_break()
@@ -287,7 +304,33 @@ def anexos(doc):
         ["DMS", "Ejecutiva y administración", "Propietarios de los sitios (hoy, el equipo del proyecto; la cuenta del CADUS está pendiente de añadir)", "Manual de administrador, 3.1 y 7"],
         ["Red social", "Delegación", "Cuenta de la Universidad, como miembro del equipo y de su canal privado", "Manual de usuario, 3 · Manual de administrador, 3.2"],
         ["Red social", "Ejecutiva y propietarios", "Cuenta de la Universidad, como propietaria de los tres equipos", "Manual de administrador, 3.2 y 9"]]
+    doc.add_heading("C.1. Quién entra y cómo", 2)
     tabla_con_enlaces(doc, ["Sistema", "Quién", "Cómo accede", "Dónde se explica"], filas, {}, [2.4, 3, 7.2, 4.4])
+
+    doc.add_heading("C.2. Cuentas de prueba del portal web", 2)
+    parrafo(doc, "El portal no está publicado en un servidor de internet: se evalúa restaurándolo con el volcado de la entrega "
+                 "(`CMS/bd_cadus_v1_sprint3.sql`; pasos en [[m1a_3|Parte I, Manual de administrador, apartado 3]]). El volcado es una copia con datos de "
+                 "ejemplo y trae tres cuentas de demostración, las tres con la misma contraseña. Se entra por **Acceder** (`/acceso/`) o por `wp-login.php`.")
+    clave = clave_demo()
+    filas = [
+        ["`demo-ejecutiva`", "Ejecutivo del CADUS", clave, "Publicar noticias, eventos y actas desde **Gestión**; atender **Tickets del buzón** y **Mediaciones** en el escritorio de WordPress (Parte I, Manual de usuario, apartado 7)"],
+        ["`demo-delegado`", "Delegado de centro", clave, "Editar solo la ficha de la delegación de la ETSII; no ve actas ni tickets (Parte I, Manual de usuario, apartado 6)"],
+        ["`demo-admin`", "Administrador", clave, "Todo el panel: usuarios, ajustes del plugin, mantenimiento (Parte I, Manual de administrador)"],
+        ["Estudiante", "Sin cuenta", "No necesita", "Enviar una consulta o una mediación y seguirla con su código y su correo universitario (Parte I, Manual de usuario, apartados 4 y 5)"]]
+    tabla_con_enlaces(doc, ["Usuario", "Rol", "Contraseña", "Qué se puede comprobar"], filas, {}, [3, 3, 4.2, 6.8])
+    for t_ in ("La cuenta real de la Ejecutiva (`cadus`) y las del equipo no están en el volcado, porque se quitaron los datos reales: para probar las tareas de la Ejecutiva se usa `demo-ejecutiva`.",
+               "Las cuentas existen solo al restaurar el volcado. Si el portal se publica en un servidor, hay que cambiar estas contraseñas y crear las cuentas reales ([[m1a_4|Parte I, Manual de administrador, apartado 4]]).",
+               "Los avisos por correo de los tickets solo salen si el servidor tiene correo saliente configurado ([[m1a_2|Parte I, Manual de administrador, apartado 2]]); el ticket se guarda y se ve en el panel aunque el correo no salga."):
+        vineta(doc, t_)
+
+    doc.add_heading("C.3. Cómo se comprueban el DMS y Teams", 2)
+    parrafo(doc, "SharePoint y Teams son del entorno de Microsoft 365 de la Universidad de Sevilla. Las cuentas que existen hoy son las del equipo y "
+                 "sus contraseñas no se entregan. Para que el profesor pueda comprobar los dos sistemas, el equipo lo invita con su propia cuenta de la "
+                 "Universidad, a la dirección de correo que el profesor indique:")
+    for t_ in ("**DMS:** como **visitante** de los sitios que quiera revisar. Ve la normativa vigente y las actas aprobadas; no ve los borradores de actas, las votaciones ni los expedientes ([[m2u|Parte II, Manual de usuario]] y [[m2a|Manual de administrador]], apartado 7).",
+               "**Red social:** como **miembro** de los equipos de Teams que quiera revisar: Ejecutiva, Delegaciones y Asamblea ([[m3a|Parte III, Manual de administrador]], apartados 3.2 y 4).",
+               "Mientras no haya aceptado la invitación, estos dos sistemas se comprueban con las capturas de cada manual y con los casos de uso de la entrega. Todavía no existen cuentas reales de delegado ni de estudiante (véase el [[anexoD|anexo D]])."):
+        vineta(doc, t_)
 
     titulo_con_ancla(doc, "Anexo D. Estado, pendientes y límites a 27/11/2026", 1, "anexoD")
     parrafo(doc, "Resumen de lo que **no** se ha podido comprobar o queda por hacer. El detalle está en el apartado de pendientes y límites de cada manual de administrador.")
