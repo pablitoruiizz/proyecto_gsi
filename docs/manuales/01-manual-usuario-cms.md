@@ -187,6 +187,8 @@ En el panel, **Votaciones › Añadir votación**: título, descripción, **asam
 
 ### 7.6. Atender los tickets del buzón
 
+Los tickets y las mediaciones **no se atienden desde Gestión**, sino en el escritorio de WordPress: añade `/wp-admin/` a la dirección del portal e inicia sesión con la misma cuenta de la Ejecutiva.
+
 1. En el panel, abre **Tickets del buzón**. El listado muestra la referencia, el estado y la fecha, y no los datos personales. Se puede buscar por código o por asunto y filtrar por estado y por tipo.
 2. Abre un ticket: ahí ves los datos del estudiante y la descripción. En la caja **Estado** cambia entre **Abierto**, **En proceso** y **Cerrado**, y escribe la **respuesta para el estudiante** en la caja **Respuestas**.
 3. El estudiante ve el estado y la respuesta en la página de seguimiento. Cada ticket nuevo envía un aviso a `dcadus@us.es` que lleva solo el código, el tipo, la fecha y el enlace al panel; nunca el texto de la consulta.
