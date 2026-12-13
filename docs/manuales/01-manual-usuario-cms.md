@@ -1,6 +1,6 @@
 # Manual de usuario del portal web del CADUS (CMS)
 
-Portal del Consejo de Alumnos y Estudiantes de la Universidad de Sevilla (CADUS) · Manual de usuario · versión 1.0 · 27/11/2026 · Grupo de proyecto de GSI, Universidad de Sevilla
+Portal del Consejo de Alumnos de la Universidad de Sevilla (CADUS) · Manual de usuario · versión 1.0 · 27/11/2026 · Grupo de proyecto de GSI, Universidad de Sevilla
 
 ## 1. Para qué sirve este manual
 

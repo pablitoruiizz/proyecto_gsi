@@ -101,7 +101,7 @@ Un expediente se retira en la primera revisión mensual posterior al cumplimient
 
 ## 6. Cómo se montó (para repetirlo)
 
-Los cuatro sitios se crearon con la plantilla «Equipo estándar» y se configuraron mediante la **API REST de SharePoint** desde la sesión del propietario (los tres primeros el 30/10/2026; el cuarto y las columnas de Normativa el 13/11/2026). Para montar un sitio equivalente a mano:
+Los cuatro sitios se crearon con la plantilla «Equipo estándar» (tres el 26/10/2026 y el cuarto el 13/11/2026) y se configuraron mediante la **API REST de SharePoint** desde la sesión del propietario (los tres primeros el 30/10/2026; el cuarto y las columnas de Normativa el 13/11/2026). Para montar un sitio equivalente a mano:
 
 1. Crear un **sitio de equipo** privado con el nombre y la dirección de la tabla del apartado 2.
 2. Crear las bibliotecas y las columnas de la tabla del apartado 4 y la vista plana de cada una.

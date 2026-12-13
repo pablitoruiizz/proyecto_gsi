@@ -18,7 +18,7 @@ from docx.oxml.ns import qn  # noqa: E402
 from docx.shared import Cm, Pt  # noqa: E402
 
 TITULO = "Manuales de usuario y de administrador del CADUS"
-SUBTITULO = ("Portal web (CMS), gestión documental (DMS) y red social interna (Microsoft Teams) · versión 1.1 · 10/12/2026 · "
+SUBTITULO = ("Portal web (CMS), gestión documental (DMS) y red social interna (Microsoft Teams) · versión 1.2 · 13/12/2026 · "
              "Grupo de proyecto de GSI, Universidad de Sevilla")
 CON_CLAVE = "--con-clave" in sys.argv
 SALIDA = (os.path.join(RAIZ, "docs", "dms", "entrega", "paquete", "_manual_con_clave", "Manuales-CADUS-completo.docx") if CON_CLAVE
@@ -122,6 +122,7 @@ def con_enlaces(par, texto, enlazar=True):
 
 def referenciar(texto, enlazar=True):
     """Sustituye las menciones a otros manuales por una referencia concreta (con enlace si se pide)."""
+    texto = texto.replace("el «Manual", "la «Manual")  # «en la Parte I…», no «en el Parte I…»
     for origen, ancla, nuevo in REFS:
         if origen in texto:
             texto = texto.replace(origen, f"[[{ancla}|{nuevo}]]" if (ancla and enlazar) else nuevo)
@@ -224,7 +225,7 @@ def titulo_con_ancla(doc, texto, nivel, ancla):
 
 def introduccion(doc):
     titulo_con_ancla(doc, "Cómo usar este documento", 1, "intro")
-    parrafo(doc, "El CADUS (Consejo de Alumnos y Estudiantes de la Universidad de Sevilla) trabaja con tres sistemas independientes, "
+    parrafo(doc, "El CADUS (Consejo de Alumnos de la Universidad de Sevilla) trabaja con tres sistemas independientes, "
                  "cada uno con su manual de usuario y su manual de administrador. Este documento los reúne en uno solo: cada parte es un sistema, "
                  "cada sistema tiene sus dos manuales y los anexos finales enlazan unos con otros. Los enlaces azules llevan directamente al apartado; "
                  "el índice también es navegable.")
@@ -347,7 +348,7 @@ def anexos(doc):
         ["DMS", "Cuenta del CADUS como propietaria", "Pendiente en los cuatro sitios"],
         ["DMS", "Cuentas de delegado y de estudiante", "No existen; los permisos no se han probado con cuentas reales de esos roles. Pendiente de la respuesta de la Universidad de Sevilla"],
         ["DMS", "Casos de uso pendientes", "CU-D06 completo (crear un registro desde la plantilla con 27 delegaciones y comprobar que en voto secreto no hay voto por delegación) y CU-D08, pasos 1 a 4, con otra cuenta: sin probar"],
-        ["Red social", "Aplicación de Power Apps", "Publicada según Álvaro y confirmada de palabra por Marcos (27/11), sin captura; no consta que esté integrada en Teams"],
+        ["Red social", "Aplicación de Power Apps", "Compartida con Marcos y probada por él con su cuenta el 25/11 (capturas R13-04 a R13-07): se abre en apps.powerapps.com y lee la lista; no se ha probado desde una pestaña de Teams"],
         ["Red social", "Planes de la Ejecutiva y de las delegaciones", "Capturados el 27/11/2026; sin prueba de otra persona"],
         ["Red social", "Cuentas de delegación reales", "No existen en Teams: es un piloto con datos de ejemplo"],
         ["Portal web", "10/12 · Cuentas de demostración del volcado", "El volcado del zip se restauró en una base nueva y las tres cuentas entran con la contraseña indicada en el `LEEME-volcado.md` de la entrega (anexo C.2) y con el rol esperado: la Ejecutiva y el administrador gestionan tickets y actas, el delegado no. Lo comprobó Claude en nombre de Pablo; no se ha probado en un servidor distinto del del equipo"],
@@ -358,7 +359,7 @@ def anexos(doc):
 
     titulo_con_ancla(doc, "Anexo E. Glosario", 1, "anexoE")
     filas = [
-        ["CADUS", "Consejo de Alumnos y Estudiantes de la Universidad de Sevilla"],
+        ["CADUS", "Consejo de Alumnos de la Universidad de Sevilla"],
         ["Ejecutiva", "Órgano de gobierno del CADUS; entra en el portal con su cuenta única"],
         ["Delegación de centro", "Representación de los estudiantes de una facultad o escuela; hay 27; el modelo previsto da una cuenta a cada una"],
         ["Ticket", "Consulta o reclamación enviada por un estudiante al buzón del portal; tiene un código `CAD-…`"],
